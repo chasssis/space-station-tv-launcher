@@ -1,0 +1,33 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'home.station'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'home.station'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            // Sideloaded over ADB, never published: the debug key is enough.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    androidResources {
+        // Already JPEG/PNG: storing them uncompressed lets the TV read them straight from the APK.
+        noCompress 'jpg', 'png'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
